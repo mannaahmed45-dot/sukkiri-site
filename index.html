@@ -6,9 +6,12 @@
 <title>Sukkiri · Douchettes et WC japonais posés à Bruxelles</title>
 <meta name="description" content="Pose de douchettes japonaises et de WC japonais à Bruxelles pour Airbnb, hôtels, B&amp;B et maisons de repos. Dès 50 € posée, en 30 minutes, sans travaux.">
 <link rel="canonical" href="https://sukkiri.be/">
+<link rel="alternate" hreflang="fr" href="https://sukkiri.be/">
+<link rel="alternate" hreflang="nl" href="https://sukkiri.be/nl/">
+<link rel="alternate" hreflang="en" href="https://sukkiri.be/en/">
 <meta name="theme-color" content="#4f8b7c">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:site_name" content="Sukkiri">
@@ -33,198 +36,7 @@
   "areaServed": {"@type": "AdministrativeArea", "name": "Région de Bruxelles-Capitale"}
 }
 </script>
-<style>
-/* Layout: product shots sit on porcelain "tiles" (always light, like ceramic); celadon glaze is the single accent; generous white space, asymmetric hero. */
-:root{
-  --bg:#f4f6f5;
-  --tile:#ffffff;          /* porcelain: stays white in both themes, holds product photos */
-  --ink:#122220;
-  --muted:#5b6b68;
-  --line:#dfe6e3;
-  --celadon:#4f8b7c;       /* glaze */
-  --celadon-soft:#dcebe6;
-  --deep:#0f2b26;          /* glaze, fired dark */
-  --on-deep:#eaf4f1;
-  --on-deep-muted:#a9c4bc;
-  --warm:#c9784f;          /* hot-water dial */
-  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Segoe UI",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0d1716;--ink:#e6efec;--muted:#9db0aa;--line:#22322f;--celadon:#7fc0ae;--celadon-soft:#173430;
-  --deep:#08110f;--on-deep:#e6efec;--on-deep-muted:#8fb0a7;--warm:#e39a75;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0d1716;--ink:#e6efec;--muted:#9db0aa;--line:#22322f;--celadon:#7fc0ae;--celadon-soft:#173430;
-  --deep:#08110f;--on-deep:#e6efec;--on-deep-muted:#8fb0a7;--warm:#e39a75;color-scheme:dark}
-
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
-.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0;font-weight:900}
-h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
-h3{font-size:1.2rem;font-weight:700}
-p{margin:0}
-section{padding-block:5rem}
-.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--celadon)}
-.lead{color:var(--muted);font-size:1.08rem;max-width:58ch}
-:focus-visible{outline:3px solid var(--celadon);outline-offset:3px;border-radius:6px}
-img{max-width:100%;height:auto}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.85rem 1.4rem;font:600 .97rem var(--body);text-decoration:none;cursor:pointer;background:var(--ink);color:var(--bg)}
-.btn:hover{background:var(--celadon);color:#fff}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.line:hover{background:var(--ink);color:var(--bg)}
-.btn.glaze{background:var(--celadon);color:#fff}
-.btn.glaze:hover{filter:brightness(1.08)}
-
-/* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
-.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
-.logo-mark{width:34px;height:34px;border-radius:50%;background:var(--celadon);display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:900;font-size:1rem}
-.logo b{font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:.02em}
-.logo small{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.06em}
-.nav nav{display:flex;align-items:center;gap:1.4rem;font-size:.93rem}
-.nav nav a:not(.btn){color:var(--ink);text-decoration:none}
-.nav nav a:not(.btn):hover{color:var(--celadon)}
-.nav .btn{padding:.6rem 1.1rem;font-size:.9rem}
-@media (max-width:720px){.nav nav a:not(.btn){display:none}}
-
-/* hero */
-.hero{padding-block:3.5rem 4.5rem}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
-.hero h1{font-size:clamp(2.4rem,5.6vw,4.3rem);letter-spacing:-.01em}
-.hero h1 span{color:var(--celadon)}
-.hero .lead{margin-top:1.2rem}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
-.facts{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
-.fact b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
-.fact span{font-size:.85rem;color:var(--muted)}
-.stage{position:relative;min-width:0}
-.stage .tile{background:var(--tile);border-radius:28px;padding:1.2rem;box-shadow:0 30px 60px -30px rgba(15,43,38,.35)}
-.stage .tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
-.tag{position:absolute;background:var(--tile);color:#122220;border:1px solid #dfe6e3;border-radius:999px;padding:.45rem .85rem;font-family:var(--mono);font-size:.78rem;box-shadow:0 10px 24px -12px rgba(15,43,38,.35);white-space:nowrap}
-.tag i{font-style:normal;color:#4f8b7c}
-.tag.t1{top:8%;left:-6%}
-.tag.t2{top:46%;right:-5%}
-.tag.t3{bottom:6%;left:8%}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.tag.t1{left:4%}.tag.t2{right:4%}}
-
-/* benefits */
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2.4rem}
-.benefit{border-top:2px solid var(--celadon);padding-top:1rem;min-width:0}
-.benefit p{color:var(--muted);margin-top:.45rem;font-size:.95rem}
-@media (max-width:900px){.benefits{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.benefits{grid-template-columns:1fr}}
-
-/* offers */
-.offers-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
-.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem;align-items:stretch}
-.offer{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-width:0}
-.offer.featured{border:2px solid var(--celadon)}
-.offer .shot{background:var(--tile);padding:1rem;position:relative}
-.offer .shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-.offer .badge{position:absolute;top:1.6rem;left:1.6rem;background:var(--celadon);color:#fff;font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px}
-.offer .badge.dark{background:#122220}
-.offer .body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
-.offer .name{font-family:var(--mono);font-size:.78rem;color:var(--celadon);letter-spacing:.06em;text-transform:uppercase}
-.price{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
-.price s{font-size:1.1rem;color:var(--muted);font-weight:500;margin-left:.4rem}
-.price small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--muted);margin-top:.35rem}
-.offer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.95rem}
-.offer li{display:flex;gap:.6rem}
-.offer li::before{content:"";flex:none;width:.5rem;height:.5rem;margin-top:.55rem;border-radius:50%;background:var(--celadon)}
-.offer .note{font-size:.84rem;color:var(--muted);padding-top:.8rem;border-top:1px dashed var(--line)}
-.offer .btn{margin-top:auto;align-self:flex-start}
-@media (max-width:980px){.offers{grid-template-columns:1fr;max-width:560px}}
-
-/* audiences */
-.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
-.aud article{min-width:0}
-.aud img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
-.aud h3{margin-top:1rem}
-.aud p{color:var(--muted);margin-top:.4rem;font-size:.95rem}
-@media (max-width:900px){.aud{grid-template-columns:1fr}.aud img{aspect-ratio:16/10}}
-
-/* install band */
-.band{background:var(--deep);color:var(--on-deep)}
-.band .lead{color:var(--on-deep-muted)}
-.band .kicker{color:#8fd1bf}
-.install{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
-.install figure{margin:0;min-width:0}
-.install figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
-.install figure figcaption{font-size:.85rem;color:var(--on-deep-muted);margin-top:.6rem}
-.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.2rem}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
-.steps .n{font-family:var(--mono);font-size:.85rem;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;border:1.5px solid #8fd1bf;color:#8fd1bf}
-.steps p{color:var(--on-deep-muted);margin-top:.2rem;font-size:.95rem}
-.spec-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
-.spec{font-family:var(--mono);font-size:.78rem;padding:.35rem .7rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--on-deep) 25%,transparent);color:var(--on-deep)}
-@media (max-width:900px){.install{grid-template-columns:1fr}}
-
-/* close-up */
-.closeup{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.closeup .tile{background:var(--tile);border-radius:24px;padding:1rem;min-width:0}
-.closeup .tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
-.closeup ul{margin:1.4rem 0 0;padding:0;list-style:none;display:grid;gap:.9rem}
-.closeup li b{display:block}
-.closeup li span{color:var(--muted);font-size:.95rem}
-@media (max-width:900px){.closeup{grid-template-columns:1fr}}
-
-/* pilot */
-.pilot{background:var(--celadon-soft);border-radius:26px;padding:2.4rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
-.pilot p{color:var(--muted);margin-top:.6rem;max-width:62ch}
-.pilot .count{font-family:var(--mono);font-size:.8rem;color:var(--celadon);margin-top:.9rem}
-@media (max-width:760px){.pilot{grid-template-columns:1fr;padding:1.6rem}}
-
-/* faq */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
-.faq{display:grid;gap:.7rem}
-details{border-bottom:1px solid var(--line);padding-block:1rem}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--mono);color:var(--celadon);font-size:1.2rem;line-height:1}
-details[open] summary::after{content:"−"}
-details p{color:var(--muted);margin-top:.6rem}
-@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:1.6rem}}
-
-/* contact */
-.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:2.4rem;margin-top:2.2rem}
-form{display:grid;gap:1rem;min-width:0}
-label{font-size:.88rem;font-weight:600;display:grid;gap:.4rem}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem;width:100%}
-textarea{min-height:110px;resize:vertical}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.out{background:var(--celadon-soft);border-radius:12px;padding:1rem;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap}
-.side{display:grid;gap:1rem;align-content:start}
-.side .box{border:1px solid var(--line);border-radius:18px;padding:1.3rem}
-.side .box p{margin-top:.5rem;color:var(--muted)}
-.ph{display:inline-block;border:1px dashed var(--muted);border-radius:6px;padding:0 .4rem;font-size:.9rem}
-@media (max-width:900px){.contact,.row2{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--line);padding-block:2rem;font-size:.85rem;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-
-@media (prefers-reduced-motion:no-preference){
-  .stage .tile{animation:rise .8s ease-out both}
-  .tag{animation:pop .6s ease-out both}
-  .tag.t1{animation-delay:.35s}.tag.t2{animation-delay:.5s}.tag.t3{animation-delay:.65s}
-  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
-  @keyframes pop{from{transform:scale(.92)}to{transform:none}}
-}
-.req{color:var(--celadon)}
-.hint{font-weight:400;color:var(--muted);font-size:.82rem}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.msg-ok,.msg-err{border-radius:12px;padding:1rem 1.1rem;font-size:.95rem}
-.msg-ok{background:var(--celadon-soft)}
-.msg-err{border:1px solid var(--warm)}
-.side a{color:var(--ink)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.glaze{color:#0d1716}}
-:root[data-theme="dark"] .btn.glaze{color:#0d1716}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -239,6 +51,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <a href="#pour-qui">Pour qui</a>
       <a href="#pose">La pose</a>
       <a href="#faq">Questions</a>
+      <span class="lang" aria-label="Langue"><a href="/" aria-current="page">FR</a><a href="/nl/" hreflang="nl">NL</a><a href="/en/" hreflang="en">EN</a></span>
       <a class="btn" href="#contact">Devis gratuit</a>
     </nav>
   </div>
@@ -263,7 +76,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         </div>
       </div>
       <div class="stage">
-        <div class="tile"><img src="images/produit-essentiel.jpg" alt="Douchette japonaise posée sous l'abattant d'une toilette blanche, jet d'eau visible" width="640" height="640"></div>
+        <div class="tile"><img src="/images/produit-essentiel.jpg" alt="Douchette japonaise posée sous l'abattant d'une toilette blanche, jet d'eau visible" width="640" height="640"></div>
         <span class="tag t1"><i>●</i> 0,7 cm d'épaisseur</span>
         <span class="tag t2"><i>●</i> 2 buses autonettoyantes</span>
         <span class="tag t3"><i>●</i> Sans électricité</span>
@@ -297,7 +110,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       </div>
       <div class="offers">
         <article class="offer featured">
-          <div class="shot"><span class="badge">Lancement</span><img src="images/produit-essentiel.jpg" alt="Douchette Essentiel sous l'abattant" width="640" height="640" loading="lazy"></div>
+          <div class="shot"><span class="badge">Lancement</span><img src="/images/produit-essentiel.jpg" alt="Douchette Essentiel sous l'abattant" width="640" height="640" loading="lazy"></div>
           <div class="body">
             <p class="name">Essentiel · eau froide</p>
             <p class="price">50 €<s>99 €</s><small>pour les 20 premières poses</small></p>
@@ -311,7 +124,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           </div>
         </article>
         <article class="offer">
-          <div class="shot"><span class="badge">Eau tiède</span><img src="images/produit-confort.jpg" alt="Douchette Confort à deux molettes chromées, eau froide et eau chaude" width="640" height="640" loading="lazy"></div>
+          <div class="shot"><span class="badge">Eau tiède</span><img src="/images/produit-confort.jpg" alt="Douchette Confort à deux molettes chromées, eau froide et eau chaude" width="640" height="640" loading="lazy"></div>
           <div class="body">
             <p class="name">Confort · froid et chaud</p>
             <p class="price">119 €<s>149 €</s><small>prix de lancement</small></p>
@@ -325,7 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           </div>
         </article>
         <article class="offer">
-          <div class="shot"><span class="badge dark">Premium</span><img src="images/produit-premium.jpg" alt="WC japonais blanc sans réservoir dans une salle de bain en marbre" width="720" height="960" loading="lazy" style="object-position:center 62%"></div>
+          <div class="shot"><span class="badge dark">Premium</span><img src="/images/produit-premium.jpg" alt="WC japonais blanc sans réservoir dans une salle de bain en marbre" width="720" height="960" loading="lazy" style="object-position:center 62%"></div>
           <div class="body">
             <p class="name">Premium · WC japonais</p>
             <p class="price">1 490 €<small>à partir de, sur devis</small></p>
@@ -349,17 +162,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <h2>Pensé pour ceux qui reçoivent.</h2>
       <div class="aud">
         <article>
-          <img src="images/salle-moderne.jpg" alt="Salle de bain moderne et lumineuse" width="1200" height="1600" loading="lazy">
+          <img src="/images/salle-moderne.jpg" alt="Salle de bain moderne et lumineuse" width="1200" height="1600" loading="lazy">
           <h3>Airbnb et conciergeries</h3>
           <p>Un équipement qui démarque votre annonce. Pose entre deux séjours, retirable sans trace.</p>
         </article>
         <article>
-          <img src="images/hotel.jpg" alt="Salle de bain d'hôtel avec douche vitrée et vasque" width="1200" height="800" loading="lazy">
+          <img src="/images/hotel.jpg" alt="Salle de bain d'hôtel avec douche vitrée et vasque" width="1200" height="800" loading="lazy">
           <h3>Hôtels, B&amp;B, appart-hôtels</h3>
           <p>Le confort qu'attend la clientèle internationale. Chambre par chambre, sans fermeture.</p>
         </article>
         <article>
-          <img src="images/sprayer.jpg" alt="Salle d'eau chaleureuse avec douchette hygiénique" width="1200" height="800" loading="lazy">
+          <img src="/images/sprayer.jpg" alt="Salle d'eau chaleureuse avec douchette hygiénique" width="1200" height="800" loading="lazy">
           <h3>Maisons de repos</h3>
           <p>Plus d'autonomie et de dignité pour les résidents, moins de charge pour les soignants.</p>
         </article>
@@ -371,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <section id="pose" class="band">
     <div class="wrap install">
       <figure>
-        <img src="images/toilette-avant.jpg" alt="Toilettes classiques, abattant relevé, flexible d'arrivée d'eau visible au mur" width="1200" height="800" loading="lazy">
+        <img src="/images/toilette-avant.jpg" alt="Toilettes classiques, abattant relevé, flexible d'arrivée d'eau visible au mur" width="1200" height="800" loading="lazy">
         <figcaption>Vos toilettes actuelles suffisent : nous partons du flexible d'arrivée d'eau, visible ici à gauche.</figcaption>
       </figure>
       <div>
@@ -395,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <!-- CLOSE-UP -->
   <section>
     <div class="wrap closeup">
-      <div class="tile"><img src="images/produit-buses.jpg" alt="Gros plan sur les deux buses de lavage avec le jet d'eau" width="640" height="640" loading="lazy"></div>
+      <div class="tile"><img src="/images/produit-buses.jpg" alt="Gros plan sur les deux buses de lavage avec le jet d'eau" width="640" height="640" loading="lazy"></div>
       <div>
         <p class="kicker">En détail</p>
         <h2>Deux buses, trois réglages.</h2>
@@ -416,9 +229,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           <p class="kicker">Professionnels · offre d'essai</p>
           <h2 style="font-size:clamp(1.5rem,3vw,2.1rem)">Votre première toilette équipée gratuitement.</h2>
           <p>Hôtels, conciergeries, maisons de repos : nous équipons une toilette sans frais. Vos clients ou résidents testent. Si vous n'êtes pas convaincu, nous la retirons.</p>
-          <p class="count">Réservé aux 10 premiers établissements</p>
+          <p class="count">Réservé aux 10 premiers établissements · <a href="/hotels/" style="color:inherit">Vous êtes un hôtel ? Voir l'offre hôtels</a></p>
         </div>
         <a class="btn" href="#contact">Demander mon essai</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUI SUIS-JE -->
+  <section id="qui" style="padding-top:0">
+    <div class="wrap">
+      <div class="about">
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 20 C48 20 29 42 29 56 a19 19 0 0 0 38 0 C67 42 48 20 48 20 Z" fill="#fff"/><path d="M39 57 a9 9 0 0 0 6 8" fill="none" stroke="#4f8b7c" stroke-width="3.2" stroke-linecap="round"/></svg></div>
+        <div>
+          <p class="kicker">Qui pose vos douchettes</p>
+          <h2 style="font-size:clamp(1.5rem,3vw,2.1rem)">Bonjour, moi c'est Manna.</h2>
+          <p>Je vis à Bruxelles et j'ai lancé Sukkiri pour une raison simple : se laver à l'eau aux toilettes est une évidence dans une grande partie du monde, et presque introuvable ici. Je viens poser chaque douchette moi-même, je fais le test d'étanchéité devant vous, et c'est moi que vous avez au téléphone si vous avez une question.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -436,6 +263,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <details><summary>Je suis locataire, est-ce possible ?</summary><p>Oui. Rien n'est percé, tout se démonte sans trace. Prévenez quand même votre propriétaire.</p></details>
         <details><summary>Est-ce compatible avec mes toilettes ?</summary><p>Avec la plupart des cuvettes standard. Envoyez-nous une photo des toilettes et de l'arrivée d'eau, nous vérifions avant de venir.</p></details>
         <details><summary>Comment l'entretenir ?</summary><p>Les buses se rincent seules. Votre produit habituel pour les toilettes suffit pour le reste.</p></details>
+        <details><summary>Est-ce hygiénique ?</summary><p>Oui. Les buses se rincent avant et après chaque utilisation, et elles restent à l'abri sous l'abattant. Pour vos équipes de ménage, rien ne change : le nettoyage reste le même qu'avant.</p></details>
+        <details><summary>Et si ça fuit ?</summary><p>Le raccord se fait avec un flexible inox et du ruban d'étanchéité, et nous faisons un test d'étanchéité devant vous à chaque pose. En cas de souci lié à la pose, nous repassons gratuitement pendant 6 mois.</p></details>
+        <details><summary>Mes clients sauront-ils s'en servir ?</summary><p>Oui. Pour les hôtels et les locations, nous fournissons une petite carte « mode d'emploi » en 5 langues (français, néerlandais, anglais, japonais, arabe) à poser dans la salle de bain.</p></details>
+        <details><summary>Ça consomme beaucoup d'eau ?</summary><p>Non. Un lavage utilise très peu d'eau, bien moins qu'une chasse d'eau, et réduit fortement la consommation de papier toilette.</p></details>
       </div>
     </div>
   </section>
@@ -476,7 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
           <div id="err" class="msg-err" role="alert" hidden>L'envoi n'a pas fonctionné. Écrivez-nous directement à <a href="mailto:contact@sukkiri.be">contact@sukkiri.be</a>.</div>
         </form>
         <div class="side">
-          <div class="box"><h3>Nous joindre</h3><p>E-mail : <a href="mailto:contact@sukkiri.be">contact@sukkiri.be</a></p><p id="wa">Téléphone / WhatsApp : <a href="https://wa.me/32486124860">+32 486 12 48 60</a></p><p>Réponse sous 24 h, du lundi au samedi.</p></div>
+          <div class="box"><h3>Nous joindre</h3><p>E-mail : <a href="mailto:contact@sukkiri.be">contact@sukkiri.be</a></p><p id="wa">Téléphone / WhatsApp : <a href="https://wa.me/32486124860">+32 486 12 48 60</a></p><p>Réponse sous 24 h, du lundi au samedi.</p><a class="btn line demo" href="https://wa.me/32486124860?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9mo%20de%2010%20minutes%20des%20douchettes%20japonaises." target="_blank" rel="noopener">Réserver une démo de 10 minutes</a></div>
           <div class="box"><h3>Zone</h3><p>Les 19 communes de la Région bruxelloise. Périphérie sur demande.</p></div>
         </div>
       </div>
@@ -487,9 +318,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>Sukkiri · douchettes et WC japonais · Bruxelles</span>
-    <span>N° d'entreprise : inscription en cours · <a href="mailto:contact@sukkiri.be" style="color:inherit">contact@sukkiri.be</a> · Photos d'ambiance : Unsplash</span>
+    <span>N° d'entreprise : inscription en cours · <a href="mailto:contact@sukkiri.be">contact@sukkiri.be</a> · <a href="/mentions-legales.html">Mentions légales et confidentialité</a> · <a href="/hotels/">Offre hôtels</a> · <a href="/nl/">NL</a> · <a href="/en/">EN</a></span>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/32486124860?text=Bonjour%2C%20je%20voudrais%20des%20informations%20sur%20les%20douchettes%20japonaises." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
 
 <script>
 (function(){

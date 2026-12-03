@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sukkiri.be/</loc></url>
+  <url><loc>https://sukkiri.be/hotels/</loc></url>
+  <url><loc>https://sukkiri.be/nl/</loc></url>
+  <url><loc>https://sukkiri.be/en/</loc></url>
 </urlset>
