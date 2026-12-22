@@ -272,3 +272,4 @@ footer a{color:inherit}
 .pdp .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
 .crumb{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
 .crumb a{color:inherit}
+.cart-btn [data-cart-count][hidden]{display:none}
