@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Produit · Boutique Sukkiri</title>
+<meta name="description" content="Douchettes, abattants chauffants et WC japonais posés à Bruxelles.">
+<meta name="theme-color" content="#4f8b7c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Sukkiri, accueil">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 96 96" width="34" height="34"><path d="M48 20 C48 20 29 42 29 56 a19 19 0 0 0 38 0 C67 42 48 20 48 20 Z" fill="#fff"/><path d="M39 57 a9 9 0 0 0 6 8" fill="none" style="stroke:var(--celadon)" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+      <span><b>Sukkiri</b><br><small>BOUTIQUE</small></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/boutique/">Boutique</a>
+      <a href="/hotels/">Hôtels</a>
+      <a class="cart-btn" href="#" data-open-cart>Panier <span data-cart-count hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-top:2rem">
+    <div class="wrap" id="pdp"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sukkiri · douchettes et WC japonais · Bruxelles</span>
+    <span><a href="/cgv.html">Conditions générales de vente</a> · <a href="/mentions-legales.html">Mentions légales et confidentialité</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/32486124860" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
+
+<script src="/boutique/catalogue.js"></script>
+<script src="/boutique/boutique.js"></script>
+<script>
+(function () {
+  var B = window.SukkiriBoutique, esc = B.esc;
+  var id = new URLSearchParams(location.search).get('id');
+  var p = B.byId[id];
+  var box = document.getElementById('pdp');
+  if (!p) { box.innerHTML = '<h1>Produit introuvable</h1><p class="lead"><a href="/boutique/" style="color:var(--celadon)">Retour à la boutique</a></p>'; return; }
+  document.title = p.nom + ' · Boutique Sukkiri';
+  var wa = 'https://wa.me/32486124860?text=' + encodeURIComponent('Bonjour, je voudrais un devis pour : ' + p.nom);
+  var actions = p.achetable
+    ? '<button type="button" class="btn glaze" data-add="' + esc(p.id) + '">Ajouter au panier</button><a class="btn line" href="' + wa.replace('un%20devis%20pour', 'des%20informations%20sur') + '" target="_blank" rel="noopener">Une question ?</a>'
+    : '<a class="btn glaze" href="' + wa + '" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a><a class="btn line" href="/#contact">Formulaire de devis</a>';
+  box.innerHTML = '<p class="crumb"><a href="/boutique/">Boutique</a> / ' + esc(p.nom) + '</p><div class="pdp"><div><div class="main"><img id="big" src="' + esc(p.galerie[0]) + '" alt="' + esc(p.nom) + '"></div><div class="thumbs">' + (p.galerie.length > 1 ? p.galerie.map(function (g, i) { return '<button type="button" data-img="' + esc(g) + '"' + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + esc(g) + '" alt=""></button>'; }).join('') : '') + '</div></div><div><p class="kicker">' + esc(p.badge) + '</p><h1 style="font-size:clamp(2rem,4vw,3rem)">' + esc(p.nom) + '</h1><p class="lead" style="margin-top:.8rem">' + esc(p.description) + '</p><ul>' + p.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="price">' + (p.prix == null ? 'Sur devis' : (p.achetable ? '' : 'Dès ') + B.eur(p.prix)) + '<small>' + esc(p.mention_prix) + (p.achetable ? ' · TVA comprise · pose à Bruxelles' : '') + '</small></p><div class="actions">' + actions + '</div><p class="cart-note" style="margin-top:1rem">' + (p.achetable ? 'Après le paiement, nous vous appelons sous 24 h pour fixer la date de pose.' : 'Réponse sous 24 h avec un prix exact, souvent sur simple photo.') + '</p></div></div>';
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-img]'); if (!t) return;
+    document.getElementById('big').src = t.dataset.img;
+    box.querySelectorAll('[data-img]').forEach(function (b) { b.toggleAttribute('aria-current', b === t); });
+  });
+})();
+</script>
+</body>
+</html>
