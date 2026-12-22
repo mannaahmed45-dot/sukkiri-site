@@ -44,7 +44,7 @@
       var p = byId[l.id];
       return '<div class="cart-line"><img src="' + esc(p.image) + '" alt=""><div><b>' + esc(p.nom) + '</b><span>' + eur(p.prix) + ' · ' + esc(p.mention_prix) + '</span><div class="qty"><button type="button" data-q="' + esc(p.id) + '" data-d="-1" aria-label="Retirer un">−</button><span>' + l.qty + '</span><button type="button" data-q="' + esc(p.id) + '" data-d="1" aria-label="Ajouter un">+</button></div></div></div>';
     }).join('');
-    foot.innerHTML = '<div class="cart-total"><span>Total TVA comprise</span><b>' + eur(total()) + '</b></div><p class="cart-note">Pose comprise, en Région bruxelloise. Après le paiement, nous vous contactons sous 24 h pour fixer le rendez-vous.</p><button type="button" class="btn glaze cart-pay">Payer en ligne</button><p class="cart-msg" hidden></p>';
+    foot.innerHTML = '<div class="cart-total"><span>Total TVA comprise</span><b>' + eur(total()) + '</b></div><p class="cart-note">Nous vous apportons et installons votre commande, en Région bruxelloise. Après le paiement, nous vous appelons sous 24 h pour fixer le rendez-vous.</p><button type="button" class="btn glaze cart-pay">Payer en ligne</button><p class="cart-msg" hidden></p>';
     foot.querySelector('.cart-pay').onclick = pay;
   }
   drawer.addEventListener('click', function (e) {

@@ -267,3 +267,14 @@ footer a{color:inherit}
 .crumb a{color:inherit}
 .cart-btn [data-cart-count][hidden]{display:none}
 @media (max-width:720px){.nav nav a.cart-btn{display:inline-flex}}
+.ways{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem;margin-top:2rem;align-items:stretch}
+@media (max-width:860px){.ways{grid-template-columns:1fr}}
+.way{border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.8rem;background:var(--bg)}
+.way.main-way{border:2px solid var(--celadon);background:var(--tile)}
+.way-tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--celadon)}
+.way h3{font-size:1.5rem}
+.way p{color:var(--muted)}
+.way ol{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.way li{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.way .n{font-family:var(--mono);font-size:.8rem;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--celadon-soft);color:var(--ink)}
+.way .btn{margin-top:auto;align-self:flex-start}
